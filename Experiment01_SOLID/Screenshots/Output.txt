@@ -1,0 +1,25 @@
+EMPLOYEE PAYROLL SYSTEM
+==============================
+[LOG] Payroll processing started
+
+EMPLOYEE PAYROLL REPORT
+--------------------------------
+ID     : 101
+Name   : Arun
+Type   : FullTimeEmployee
+Salary : Rs. 50000.00
+--------------------------------
+ID     : 102
+Name   : Priya
+Type   : PartTimeEmployee
+Salary : Rs. 40000.00
+--------------------------------
+ID     : 103
+Name   : Kavin
+Type   : ContractEmployee
+Salary : Rs. 35000.00
+--------------------------------
+Total Payroll: Rs. 125000.00
+[LOG] Payroll processing completed
+
+Singleton Verified: True
