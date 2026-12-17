@@ -1,0 +1,18 @@
+@{
+    ViewData["Title"] = "Registration Success";
+}
+
+<div class="container mt-5">
+
+    <div class="alert alert-success">
+        <h2>Registration Successful!</h2>
+        <p>@TempData["SuccessMessage"]</p>
+    </div>
+
+    <a asp-controller="Student"
+       asp-action="Register"
+       class="btn btn-primary">
+        Register Another Student
+    </a>
+
+</div>
