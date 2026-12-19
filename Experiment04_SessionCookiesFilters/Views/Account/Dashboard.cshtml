@@ -1,0 +1,29 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container mt-5">
+
+    <div class="alert alert-success">
+        <h2>Welcome, @ViewBag.Username!</h2>
+        <p>You have successfully logged in.</p>
+    </div>
+
+    <a asp-controller="Cart"
+       asp-action="Index"
+       class="btn btn-primary">
+        Start Shopping
+    </a>
+
+    <form asp-controller="Account"
+          asp-action="Logout"
+          method="post"
+          class="d-inline">
+
+        <button type="submit" class="btn btn-danger">
+            Logout
+        </button>
+
+    </form>
+
+</div>

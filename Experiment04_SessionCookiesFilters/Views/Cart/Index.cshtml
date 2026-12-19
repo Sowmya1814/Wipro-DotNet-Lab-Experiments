@@ -1,0 +1,67 @@
+@model List<Experiment04_SessionCookiesFilters.Models.Product>
+
+@{
+    ViewData["Title"] = "Products";
+}
+
+<div class="container mt-4">
+
+    <h2>Available Products</h2>
+    <hr />
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Message"]
+        </div>
+    }
+
+    <a asp-controller="Cart"
+       asp-action="ViewCart"
+       class="btn btn-success mb-3">
+        View Shopping Cart
+    </a>
+
+    <div class="row">
+
+        @foreach (var product in Model)
+        {
+            <div class="col-md-3 mb-4">
+
+                <div class="card h-100 shadow-sm">
+
+                    <div class="card-body">
+
+                        <h5 class="card-title">
+                            @product.Name
+                        </h5>
+
+                        <p class="card-text">
+                            Price: ₹@product.Price.ToString("N2")
+                        </p>
+
+                        <form asp-controller="Cart"
+                              asp-action="AddToCart"
+                              method="post">
+
+                            <input type="hidden"
+                                   name="id"
+                                   value="@product.ProductId" />
+
+                            <button type="submit"
+                                    class="btn btn-primary">
+                                Add to Cart
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>

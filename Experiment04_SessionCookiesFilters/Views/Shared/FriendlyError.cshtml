@@ -1,0 +1,24 @@
+@{
+    ViewData["Title"] = "Application Error";
+}
+
+<div class="container mt-5">
+
+    <div class="alert alert-danger shadow-sm p-4">
+
+        <h2>Oops! Something went wrong.</h2>
+
+        <p>An unexpected error occurred while
+           processing your request.</p>
+
+        <p>Please try again later.</p>
+
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="btn btn-primary">
+            Back to Home
+        </a>
+
+    </div>
+
+</div>
