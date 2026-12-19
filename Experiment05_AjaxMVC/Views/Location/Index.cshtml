@@ -1,0 +1,196 @@
+@model List<Experiment05_AjaxMVC.Models.Country>
+
+@{
+    ViewData["Title"] = "Cascading Dropdowns";
+}
+
+<div class="container mt-5">
+
+    <div class="card shadow p-4">
+
+        <h2>Cascading Dropdowns</h2>
+
+        <p class="text-muted">
+            Select Country, State and City using AJAX.
+        </p>
+
+        <hr />
+
+        <div class="mb-3">
+            <label for="country" class="form-label">
+                Country
+            </label>
+
+            <select id="country" class="form-select">
+
+                <option value="">-- Select Country --</option>
+
+                @foreach (var country in Model)
+                {
+                    <option value="@country.CountryId">
+                        @country.Name
+                    </option>
+                }
+
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="state" class="form-label">
+                State
+            </label>
+
+            <select id="state" class="form-select" disabled>
+                <option value="">-- Select State --</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="city" class="form-label">
+                City
+            </label>
+
+            <select id="city" class="form-select" disabled>
+                <option value="">-- Select City --</option>
+            </select>
+        </div>
+
+        <div id="locationResult"></div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+
+            let statesRequest;
+            let citiesRequest;
+
+            $("#country").change(function () {
+
+                let countryId = $(this).val();
+
+                if (statesRequest) statesRequest.abort();
+                if (citiesRequest) citiesRequest.abort();
+
+                $("#state").empty()
+                    .append('<option value="">-- Select State --</option>')
+                    .prop("disabled", true);
+
+                $("#city").empty()
+                    .append('<option value="">-- Select City --</option>')
+                    .prop("disabled", true);
+
+                $("#locationResult").empty();
+
+                if (!countryId) return;
+
+                statesRequest = $.ajax({
+                    url: '@Url.Action("GetStates", "Location")',
+                    type: "GET",
+                    data: { countryId: countryId },
+
+                    success: function (data) {
+
+                        $.each(data, function (index, item) {
+                            $("#state").append(
+                                $("<option>", {
+                                    value: item.id,
+                                    text: item.name
+                                })
+                            );
+                        });
+
+                        $("#state").prop("disabled", false);
+                    },
+
+                    error: function (xhr, status) {
+                        if (status !== "abort")
+                            alert("Unable to load states.");
+                    }
+                });
+            });
+
+            $("#state").change(function () {
+
+                let stateId = $(this).val();
+
+                if (citiesRequest) citiesRequest.abort();
+
+                $("#city").empty()
+                    .append('<option value="">-- Select City --</option>')
+                    .prop("disabled", true);
+
+                $("#locationResult").empty();
+
+                if (!stateId) return;
+
+                citiesRequest = $.ajax({
+                    url: '@Url.Action("GetCities", "Location")',
+                    type: "GET",
+                    data: { stateId: stateId },
+
+                    success: function (data) {
+
+                        $.each(data, function (index, item) {
+                            $("#city").append(
+                                $("<option>", {
+                                    value: item.id,
+                                    text: item.name
+                                })
+                            );
+                        });
+
+                        $("#city").prop("disabled", false);
+                    },
+
+                    error: function (xhr, status) {
+                        if (status !== "abort")
+                            alert("Unable to load cities.");
+                    }
+                });
+            });
+
+            $("#city").change(function () {
+
+    $("#locationResult").empty();
+
+    let countryId = $("#country").val();
+    let stateId = $("#state").val();
+    let cityId = $("#city").val();
+
+    if (!cityId) return;
+
+    $.ajax({
+
+        url: '@Url.Action("LocationResult", "Location")',
+
+        type: "GET",
+
+        data: {
+            countryId: countryId,
+            stateId: stateId,
+            cityId: cityId
+        },
+
+        success: function (html) {
+
+            if ($("#country").val() === countryId &&
+                $("#state").val() === stateId &&
+                $("#city").val() === cityId) {
+
+                $("#locationResult").html(html);
+            }
+        },
+
+        error: function () {
+            $("#locationResult").text(
+                "Unable to load selected location."
+            );
+        }
+    });
+});
+        });
+    </script>
+}

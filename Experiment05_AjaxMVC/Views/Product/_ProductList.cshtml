@@ -1,0 +1,35 @@
+@model List<Experiment05_AjaxMVC.Models.Product>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-warning">
+        No matching products found.
+    </div>
+}
+else
+{
+    <table class="table table-bordered table-striped">
+
+        <thead class="table-dark">
+            <tr>
+                <th>Product ID</th>
+                <th>Product Name</th>
+                <th>Category</th>
+                <th>Price</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var product in Model)
+            {
+                <tr>
+                    <td>@product.ProductId</td>
+                    <td>@product.Name</td>
+                    <td>@product.Category</td>
+                    <td>₹@product.Price.ToString("N2")</td>
+                </tr>
+            }
+        </tbody>
+
+    </table>
+}

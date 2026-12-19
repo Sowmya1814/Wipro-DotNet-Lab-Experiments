@@ -1,0 +1,118 @@
+@model List<Experiment05_AjaxMVC.Models.Product>
+
+@{
+    ViewData["Title"] = "Live Product Search";
+}
+
+<div class="container mt-5">
+
+    <div class="card shadow p-4">
+
+        <h2>Live Product Search</h2>
+
+        <p class="text-muted">
+            Search products using AJAX without page reload.
+        </p>
+
+        <hr />
+
+        <div class="mb-3">
+
+            <label for="searchBox" class="form-label">
+                Search Product
+            </label>
+
+            <input type="text"
+                   id="searchBox"
+                   class="form-control"
+                   placeholder="Enter product name or category..."
+                   autocomplete="off" />
+
+        </div>
+
+        <p id="resultCount" class="text-primary">
+            Products found: @Model.Count
+        </p>
+
+        <div id="productResults">
+
+            <partial name="_ProductList" model="Model" />
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+
+            let timer;
+            let searchRequest;
+            let partialRequest;
+
+            $("#searchBox").on("input", function () {
+
+                clearTimeout(timer);
+
+                if (searchRequest) searchRequest.abort();
+                if (partialRequest) partialRequest.abort();
+
+                let query = $(this).val();
+
+                timer = setTimeout(function () {
+
+                    searchRequest = $.ajax({
+
+                        url: '@Url.Action("Search", "Product")',
+
+                        type: "GET",
+
+                        data: { query: query },
+
+                        success: function (data) {
+
+                            partialRequest = $.ajax({
+
+                                url: '@Url.Action("ProductList", "Product")',
+
+                                type: "GET",
+
+                                data: { query: query },
+
+                                success: function (html) {
+
+                                    $("#resultCount").text(
+                                        "Products found: " + data.count
+                                    );
+
+                                    $("#productResults").html(html);
+                                },
+
+                                error: function (xhr, status) {
+
+                                    if (status !== "abort") {
+                                        $("#resultCount").text(
+                                            "Unable to load products."
+                                        );
+                                    }
+                                }
+                            });
+                        },
+
+                        error: function (xhr, status) {
+
+                            if (status !== "abort") {
+                                $("#resultCount").text(
+                                    "Search failed. Please try again."
+                                );
+                            }
+                        }
+                    });
+
+                }, 300);
+            });
+        });
+    </script>
+}
