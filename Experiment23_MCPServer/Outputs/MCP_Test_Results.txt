@@ -1,0 +1,70 @@
+===== MCP CONNECTION SUCCESSFUL =====
+
+===== AVAILABLE MCP TOOLS =====
+Tool: get_products
+Description: Retrieve all products with price and stock details.
+----------------------------------------
+Tool: get_product
+Description: Retrieve a specific product using its product ID.
+----------------------------------------
+Tool: search_products
+Description: Search products by their name.
+----------------------------------------
+Tool: check_availability
+Description: Check whether a product is available in stock.
+----------------------------------------
+
+===== GET_PRODUCTS =====
+{
+  "id": 1,
+  "name": "Laptop",
+  "price": 45000,
+  "stock": 10
+}
+{
+  "id": 2,
+  "name": "Mouse",
+  "price": 500,
+  "stock": 25
+}
+{
+  "id": 3,
+  "name": "Keyboard",
+  "price": 1200,
+  "stock": 15
+}
+{
+  "id": 4,
+  "name": "Headphones",
+  "price": 1500,
+  "stock": 0
+}
+{
+  "id": 5,
+  "name": "Monitor",
+  "price": 12000,
+  "stock": 8
+}
+
+===== GET_PRODUCT =====
+{
+  "id": 1,
+  "name": "Laptop",
+  "price": 45000,
+  "stock": 10
+}
+
+===== SEARCH_PRODUCTS =====
+{
+  "id": 2,
+  "name": "Mouse",
+  "price": 500,
+  "stock": 25
+}
+
+===== CHECK_AVAILABILITY =====
+{
+  "product": "Headphones",
+  "stock": 0,
+  "available": false
+}
