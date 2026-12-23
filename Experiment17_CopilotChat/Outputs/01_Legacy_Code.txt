@@ -1,0 +1,27 @@
+﻿using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.Write("Enter employee name: ");
+        string name = Console.ReadLine()!;
+
+        Console.Write("Enter basic salary: ");
+        double salary = double.Parse(Console.ReadLine()!);
+
+        double hra = salary * 20;
+        double da = salary * 10;
+        double pf = salary * 0.12;
+
+        double gross = salary + hra + da;
+        double net = gross + pf;
+
+        Console.WriteLine("Employee: " + name);
+        Console.WriteLine("Basic Salary: " + salary);
+        Console.WriteLine("HRA: " + hra);
+        Console.WriteLine("DA: " + da);
+        Console.WriteLine("PF: " + pf);
+        Console.WriteLine("Net Salary: " + net);
+    }
+}

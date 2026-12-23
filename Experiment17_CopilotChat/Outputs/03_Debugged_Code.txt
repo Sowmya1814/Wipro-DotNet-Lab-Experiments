@@ -1,0 +1,84 @@
+﻿using System;
+using System.Globalization;
+
+class Program
+{
+    private const decimal HraRate = 0.20m;
+    private const decimal DaRate = 0.10m;
+    private const decimal PfRate = 0.12m;
+
+    static void Main()
+    {
+        string name = ReadEmployeeName();
+        decimal basicSalary = ReadBasicSalary();
+
+        decimal hra = basicSalary * HraRate;
+        decimal da = basicSalary * DaRate;
+        decimal pf = basicSalary * PfRate;
+        decimal grossSalary = basicSalary + hra + da;
+        decimal netSalary = grossSalary - pf;
+
+        Console.WriteLine();
+        Console.WriteLine("Employee: " + name);
+        Console.WriteLine("Basic Salary: " + FormatCurrency(basicSalary));
+        Console.WriteLine("HRA: " + FormatCurrency(hra));
+        Console.WriteLine("DA: " + FormatCurrency(da));
+        Console.WriteLine("PF: " + FormatCurrency(pf));
+        Console.WriteLine("Gross Salary: " + FormatCurrency(grossSalary));
+        Console.WriteLine("Net Salary: " + FormatCurrency(netSalary));
+    }
+
+    private static string ReadEmployeeName()
+    {
+        while (true)
+        {
+            Console.Write("Enter employee name: ");
+            string? input = Console.ReadLine();
+
+            if (!string.IsNullOrWhiteSpace(input))
+            {
+                return input.Trim();
+            }
+
+            Console.WriteLine("Employee name cannot be empty.");
+        }
+    }
+
+    private static decimal ReadBasicSalary()
+    {
+        while (true)
+        {
+            Console.Write("Enter basic salary: ");
+            string? input = Console.ReadLine();
+
+            if (string.IsNullOrWhiteSpace(input))
+            {
+                Console.WriteLine("Salary cannot be empty.");
+                continue;
+            }
+
+            if (!decimal.TryParse(
+                    input,
+                    NumberStyles.Number,
+                    CultureInfo.CurrentCulture,
+                    out decimal salary))
+            {
+                Console.WriteLine("Invalid salary. Enter a numeric value.");
+                continue;
+            }
+
+            if (salary <= 0)
+            {
+                Console.WriteLine("Salary must be greater than zero.");
+                continue;
+            }
+
+            return salary;
+        }
+    }
+
+    private static string FormatCurrency(decimal amount)
+    {
+        return amount.ToString("N2", CultureInfo.CurrentCulture);
+    }
+}
