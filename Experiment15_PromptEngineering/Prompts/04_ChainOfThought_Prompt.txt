@@ -1,0 +1,11 @@
+Develop a C# employee payroll console application using the following structured approach:
+
+Step 1: Identify the input requirements.
+Step 2: Define formulas for HRA (20%), DA (10%) and PF (12%).
+Step 3: Calculate gross salary and net salary.
+Step 4: Define input validation rules.
+Step 5: Provide the complete C# implementation.
+Step 6: Demonstrate the calculation for a basic salary of 25000.
+Step 7: Provide test cases for valid, negative and non-numeric inputs.
+
+Provide a concise explanation of each implementation step followed by the complete code.

@@ -1,0 +1,7 @@
+Act as a senior C# software developer with expertise in enterprise payroll systems.
+
+Develop a C# console application that accepts employee basic salary and calculates HRA at 20%, DA at 10%, PF at 12%, gross salary and net salary.
+
+Follow professional coding standards, use meaningful variable names, decimal data types for monetary calculations, modular methods and proper input validation.
+
+Provide clean, maintainable and well-commented code.

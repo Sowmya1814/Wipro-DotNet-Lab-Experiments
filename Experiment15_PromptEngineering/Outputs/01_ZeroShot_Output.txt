@@ -1,0 +1,36 @@
+using System;
+
+class Program
+{
+    static void Main(string[] args)
+    {
+        Console.WriteLine("===== Employee Payroll System =====");
+
+        Console.Write("Enter Basic Salary: ");
+
+        if (!decimal.TryParse(Console.ReadLine(), out decimal basicSalary)
+            || basicSalary <= 0)
+        {
+            Console.WriteLine("Invalid salary! Please enter a positive numeric value.");
+            return;
+        }
+
+        // Calculate allowances and deduction
+        decimal hra = basicSalary * 0.20m;
+        decimal da = basicSalary * 0.10m;
+        decimal pf = basicSalary * 0.12m;
+
+        // Calculate gross and net salary
+        decimal grossSalary = basicSalary + hra + da;
+        decimal netSalary = grossSalary - pf;
+
+        // Display payroll details
+        Console.WriteLine("\n===== Payroll Details =====");
+        Console.WriteLine($"Basic Salary : Rs. {basicSalary:F2}");
+        Console.WriteLine($"HRA (20%)    : Rs. {hra:F2}");
+        Console.WriteLine($"DA (10%)     : Rs. {da:F2}");
+        Console.WriteLine($"PF (12%)     : Rs. {pf:F2}");
+        Console.WriteLine($"Gross Salary : Rs. {grossSalary:F2}");
+        Console.WriteLine($"Net Salary   : Rs. {netSalary:F2}");
+    }
+}

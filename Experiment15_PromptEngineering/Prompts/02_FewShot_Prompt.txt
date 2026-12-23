@@ -1,0 +1,23 @@
+Develop a C# console application for employee payroll calculation using HRA 20%, DA 10% and PF 12% of basic salary.
+
+Example 1:
+Input: 10000
+HRA: 2000
+DA: 1000
+Gross Salary: 13000
+PF: 1200
+Net Salary: 11800
+
+Example 2:
+Input: 20000
+HRA: 4000
+DA: 2000
+Gross Salary: 26000
+PF: 2400
+Net Salary: 23600
+
+Example 3:
+Input: -5000
+Output: Invalid salary input.
+
+Generate a complete C# program that follows these examples and handles invalid inputs.

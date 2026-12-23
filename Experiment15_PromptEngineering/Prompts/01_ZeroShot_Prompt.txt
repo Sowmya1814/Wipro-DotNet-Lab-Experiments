@@ -1,0 +1,2 @@
+Write a C# console application to calculate employee payroll. Accept basic salary as input, calculate HRA at 20%, DA at 10%, 
+PF deduction at 12%, gross salary and net salary. Validate invalid salary inputs and display the results.
