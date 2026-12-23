@@ -1,0 +1,26 @@
+### Project Summary: RentIt – Equipment Rental Marketplace
+
+**RentIt** is a centralized equipment rental marketplace connecting equipment owners and renters. Its objectives are to simplify rentals, ensure secure authentication, streamline booking and equipment management, and support scalability.
+
+
+
+**Technologies Used:** ASP.NET Core MVC, C#, SQL Server, Entity Framework Core, Razor Views, Bootstrap, Ocelot API Gateway, Docker, and Azure Service Bus.
+
+
+
+**System Modules:**
+
+- **Equipment Management:** Manages listings, pricing, and availability.
+- **Booking Management:** Handles rental requests and approvals.
+- **User Management:** Provides authentication and role-based access for Admin, Owner, and Renter.
+- **Microservices Architecture:** Separates equipment listing, booking, and deposit services through an API Gateway.
+
+**Completed Work:** Equipment listing, booking management, user authentication, and microservices implementation.
+
+
+
+**Future Enhancements:** Azure cloud deployment, automated deposit release, late-return notifications, additional testing, documentation, and AI-assisted rental services.
+
+
+
+**Conclusion:** RentIt offers a modular, scalable solution for equipment rentals, supporting future cloud integration and intelligent automation.
