@@ -480,3 +480,17 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Python virtual environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+
+# .NET build files
+bin/
+obj/
+
+# Local vector database
+VectorStore/
