@@ -1,0 +1,8 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  CustomerAPI -> E:\wiprolabs\Experiment16_GitHubCopilot\CustomerAPI\bin\Debug\net10.0\CustomerAPI.dll
+  CustomerAPI.Tests -> E:\wiprolabs\Experiment16_GitHubCopilot\CustomerAPI.Tests\bin\Debug\net10.0\CustomerAPI.Tests.dll
+Test run for E:\wiprolabs\Experiment16_GitHubCopilot\CustomerAPI.Tests\bin\Debug\net10.0\CustomerAPI.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:     9, Skipped:     0, Total:     9, Duration: 71 ms - CustomerAPI.Tests.dll (net10.0)
