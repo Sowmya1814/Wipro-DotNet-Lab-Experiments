@@ -1,0 +1,44 @@
+// Required NuGet packages:
+// Microsoft.Azure.AppConfiguration.AspNetCore
+// Azure.Extensions.AspNetCore.Configuration.Secrets
+// Azure.Identity
+
+using Azure.Identity;
+using Microsoft.Extensions.Configuration.AzureAppConfiguration;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Managed Identity authentication
+var credential = new ManagedIdentityCredential();
+
+// Azure App Configuration
+builder.Configuration.AddAzureAppConfiguration(options =>
+{
+    options.Connect(
+        new Uri("https://your-appconfig.azconfig.io"),
+        credential)
+        .Select("FeatureFlags:*")
+        .ConfigureRefresh(refresh =>
+        {
+            refresh.RegisterAll()
+                   .SetRefreshInterval(TimeSpan.FromSeconds(30));
+        });
+});
+
+// Azure Key Vault
+builder.Configuration.AddAzureKeyVault(
+    new Uri("https://your-keyvault.vault.azure.net/"),
+    credential);
+
+// Register services
+builder.Services.AddAzureAppConfiguration();
+builder.Services.AddControllers();
+
+var app = builder.Build();
+
+// Enable request-driven configuration refresh
+app.UseAzureAppConfiguration();
+
+app.MapControllers();
+
+app.Run();
