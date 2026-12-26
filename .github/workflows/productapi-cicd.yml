@@ -1,0 +1,90 @@
+name: Product API CI-CD
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Experiment07_Docker/**'
+      - 'Experiment13_CICD/**'
+      - '.github/workflows/productapi-cicd.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'Experiment07_Docker/**'
+      - 'Experiment13_CICD/**'
+      - '.github/workflows/productapi-cicd.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build and Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore Experiment13_CICD/ProductAPI.Tests/ProductAPI.Tests.csproj
+
+      - name: Build application
+        run: dotnet build Experiment13_CICD/ProductAPI.Tests/ProductAPI.Tests.csproj --configuration Release --no-restore
+
+      - name: Run automated tests
+        run: dotnet test Experiment13_CICD/ProductAPI.Tests/ProductAPI.Tests.csproj --configuration Release --no-build --logger "trx" --results-directory TestResults
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-test-results
+          path: TestResults/
+
+  docker-build:
+    name: Docker Build and Smoke Test
+    needs: build-and-test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t productapi:ci Experiment07_Docker/ProductAPI
+
+      - name: Start test container
+        run: |
+          JWT_KEY=$(openssl rand -base64 64 | tr -d '\n')
+          echo "::add-mask::$JWT_KEY"
+          docker run -d --name productapi-ci \
+            -p 127.0.0.1:8080:8080 \
+            -e ASPNETCORE_ENVIRONMENT=Development \
+            -e "Jwt__Key=$JWT_KEY" \
+            productapi:ci
+
+      - name: Verify application startup
+        run: |
+          curl --fail --retry 10 --retry-connrefused --retry-delay 3 \
+            http://localhost:8080/swagger/index.html
+
+      - name: Verify unauthorized access
+        run: |
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+            http://localhost:8080/api/Products)
+          test "$STATUS" = "401"
+
+      - name: Display container logs
+        if: always()
+        run: docker logs productapi-ci || true
+
+      - name: Cleanup container
+        if: always()
+        run: docker rm -f productapi-ci || true
