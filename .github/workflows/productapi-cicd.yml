@@ -1,3 +1,4 @@
+@'
 name: Product API CI-CD
 
 on:
@@ -70,16 +71,18 @@ jobs:
             -e "Jwt__Key=$JWT_KEY" \
             productapi:ci
 
-            - name: Verify application startup
+      - name: Verify application startup
         run: |
           sleep 10
           curl --fail --retry 15 --retry-all-errors \
             --retry-delay 3 --max-time 10 \
-            http://localhost:8080/swagger/index.html
+            http://127.0.0.1:8080/swagger/index.html
+
       - name: Verify unauthorized access
         run: |
           STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
-            http://localhost:8080/api/Products)
+            http://127.0.0.1:8080/api/Products)
+          echo "HTTP Status: $STATUS"
           test "$STATUS" = "401"
 
       - name: Display container logs
@@ -89,3 +92,4 @@ jobs:
       - name: Cleanup container
         if: always()
         run: docker rm -f productapi-ci || true
+'@ | Set-Content .github\workflows\productapi-cicd.yml -Encoding utf8
