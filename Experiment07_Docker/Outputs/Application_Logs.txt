@@ -1,0 +1,41 @@
+warn: Microsoft.AspNetCore.DataProtection.Repositories.FileSystemXmlRepository[60]
+      Storing keys in a directory '/home/app/.aspnet/DataProtection-Keys' that may not be persisted outside of the container. Protected data will be unavailable when container is destroyed. For more information go to https://aka.ms/aspnet/dataprotectionwarning
+warn: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[35]
+      No XML encryptor configured. Key {ce1a2022-38bb-4c3d-a5b8-200e1df54929} may be persisted to storage in unencrypted form.
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://[::]:8080
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /app
+info: ProductAPI.Middleware.RequestLoggingMiddleware[0]
+      Request: GET /swagger/index.html | Status: 200 | Duration: 151 ms
+info: ProductAPI.Middleware.RequestLoggingMiddleware[0]
+      Request: GET /swagger/index.js | Status: 200 | Duration: 1 ms
+info: ProductAPI.Middleware.RequestLoggingMiddleware[0]
+      Request: GET /swagger/swagger-ui.css | Status: 200 | Duration: 23 ms
+info: ProductAPI.Middleware.RequestLoggingMiddleware[0]
+      Request: GET /swagger/index.css | Status: 200 | Duration: 23 ms
+info: ProductAPI.Middleware.RequestLoggingMiddleware[0]
+      Request: GET /swagger/swagger-ui-standalone-preset.js | Status: 200 | Duration: 35 ms
+info: ProductAPI.Middleware.RequestLoggingMiddleware[0]
+      Request: GET /swagger/swagger-ui-bundle.js | Status: 200 | Duration: 38 ms
+info: ProductAPI.Middleware.RequestLoggingMiddleware[0]
+      Request: GET /swagger/favicon-32x32.png | Status: 200 | Duration: 1 ms
+info: ProductAPI.Middleware.RequestLoggingMiddleware[0]
+      Request: GET /swagger/v1/swagger.json | Status: 200 | Duration: 175 ms
+warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]
+      Failed to determine the https port for redirect.
+info: ProductAPI.Middleware.RequestLoggingMiddleware[0]
+      Request: POST /api/Auth/login | Status: 200 | Duration: 152 ms
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (97ms) [Parameters=[@p0='?' (Size = 500), @p1='?' (Size = 100), @p2='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p3='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [Products] ([Description], [Name], [Price], [Stock])
+      OUTPUT INSERTED.[Id]
+      VALUES (@p0, @p1, @p2, @p3);
+info: ProductAPI.Middleware.RequestLoggingMiddleware[0]
+      Request: POST /api/Products | Status: 201 | Duration: 1771 ms

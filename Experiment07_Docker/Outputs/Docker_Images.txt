@@ -1,0 +1,13 @@
+IMAGE                                                          ID             DISK USAGE   CONTENT SIZE   EXTRA
+hello-world:latest                                             1e4c05b897a7       25.9kB         9.49kB        
+labdemo.azurecr.io/productapi:v1                               ef79ca217c5f        456MB          127MB   U    
+mcr.microsoft.com/azure-messaging/servicebus-emulator:latest   5a96d893b245        313MB           89MB   U    
+mcr.microsoft.com/mssql/server:2022-latest                     4525e3efac9f       2.21GB          486MB   U    
+productapi:1.0.0                                               ef79ca217c5f        456MB          127MB   U    
+productapi:latest                                              ef79ca217c5f        456MB          127MB   U    
+productapi:v1                                                  ef79ca217c5f        456MB          127MB   U    
+redis:8-alpine                                                 5af80107c1ee        174MB         43.5MB   U    
+rentit-booking:1.0                                             23cca902633a        389MB          110MB   U    
+rentit-deposit:1.0                                             4c6e59904351        389MB          110MB   U    
+rentit-gateway:1.0                                             32a22c47118c        374MB          106MB   U    
+rentit-listing:1.0                                             fa5ad86f67c3        381MB          108MB   U    

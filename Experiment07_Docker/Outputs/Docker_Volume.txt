@@ -1,0 +1,11 @@
+[
+    {
+        "CreatedAt": "2026-12-26T09:38:46Z",
+        "Driver": "local",
+        "Labels": null,
+        "Mountpoint": "/var/lib/docker/volumes/productapi-sql-data/_data",
+        "Name": "productapi-sql-data",
+        "Options": null,
+        "Scope": "local"
+    }
+]

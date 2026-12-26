@@ -1,0 +1,59 @@
+[
+    {
+        "Name": "productapi-network",
+        "Id": "0054bab06d847d58d6e6a17dcd18f4998499a9995c491fc04663eaf8ea94bca7",
+        "Created": "2026-12-26T09:38:34.96702939Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": {},
+            "Config": [
+                {
+                    "Subnet": "172.20.0.0/16",
+                    "Gateway": "172.20.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {
+            "com.docker.network.enable_ipv4": "true",
+            "com.docker.network.enable_ipv6": "false"
+        },
+        "Labels": {},
+        "Containers": {
+            "6924f24ecef808f886fda2f7dd9971c2e8cd30ca56268c8ff69797d6934cb07f": {
+                "Name": "productapi-sql",
+                "EndpointID": "1b79f64a5a2f45891e6e22785a610055be88608aebe383d00550817c199b8391",
+                "MacAddress": "ce:74:96:46:ef:f3",
+                "IPv4Address": "172.20.0.2/16",
+                "IPv6Address": ""
+            },
+            "c2fa330c784b7e3b4b3a9364aec9f251faed8deabca2e8e9473148df36da2f09": {
+                "Name": "productapi-app",
+                "EndpointID": "89e996527f5953516a0f70d50733a26a4d658d8b20cc0d8fa7429a96ee1d743e",
+                "MacAddress": "8e:11:e3:4f:61:bd",
+                "IPv4Address": "172.20.0.3/16",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.20.0.0/16": {
+                        "IPsInUse": 5,
+                        "DynamicIPsAvailable": 65531
+                    }
+                }
+            }
+        }
+    }
+]

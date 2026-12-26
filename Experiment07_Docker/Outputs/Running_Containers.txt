@@ -1,0 +1,3 @@
+CONTAINER ID   IMAGE                                        COMMAND                  CREATED         STATUS         PORTS                      NAMES
+c2fa330c784b   productapi:v1                                "dotnet ProductAPI.dΓÇª"   3 minutes ago   Up 3 minutes   127.0.0.1:8080->8080/tcp   productapi-app
+6924f24ecef8   mcr.microsoft.com/mssql/server:2022-latest   "/opt/mssql/bin/launΓÇª"   8 minutes ago   Up 8 minutes   1433/tcp                   productapi-sql
