@@ -1,0 +1,8 @@
+{
+  "OrderId": "319a309c-f936-4eca-bff2-660a6676caa9",
+  "ProductName": "Laptop",
+  "Quantity": 2,
+  "UnitPrice": 45000,
+  "TotalAmount": 90000,
+  "Status": "Processed"
+}

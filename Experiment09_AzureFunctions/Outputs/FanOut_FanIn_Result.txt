@@ -1,0 +1,51 @@
+{
+  "name": "BatchOrderOrchestrator",
+  "instanceId": "450c6c9fe05540a79a0e8cb7ed2ad02a",
+  "runtimeStatus": "Completed",
+  "input": [
+    {
+      "ProductName": "Laptop",
+      "Quantity": 2,
+      "UnitPrice": 45000
+    },
+    {
+      "ProductName": "Mouse",
+      "Quantity": 5,
+      "UnitPrice": 500
+    },
+    {
+      "ProductName": "Keyboard",
+      "Quantity": 3,
+      "UnitPrice": 1200
+    }
+  ],
+  "customStatus": null,
+  "output": {
+    "TotalOrders": 3,
+    "SuccessfulOrders": 3,
+    "TotalRevenue": 96100,
+    "Status": "Batch processing completed",
+    "Orders": [
+      {
+        "ProductName": "Laptop",
+        "Quantity": 2,
+        "TotalAmount": 90000,
+        "Status": "Processed"
+      },
+      {
+        "ProductName": "Mouse",
+        "Quantity": 5,
+        "TotalAmount": 2500,
+        "Status": "Processed"
+      },
+      {
+        "ProductName": "Keyboard",
+        "Quantity": 3,
+        "TotalAmount": 3600,
+        "Status": "Processed"
+      }
+    ]
+  },
+  "createdTime": "2026-12-27T15:45:15Z",
+  "lastUpdatedTime": "2026-12-27T15:45:17Z"
+}

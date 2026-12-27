@@ -1,0 +1,4 @@
+AzuriteData/
+**/local.settings.json
+**/bin/
+**/obj/

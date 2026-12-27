@@ -1,0 +1,14 @@
+{
+  "name": "OrderOrchestrator",
+  "instanceId": "98e4e4fdf60046b48ba69015d0f7b0aa",
+  "runtimeStatus": "Completed",
+  "input": {
+    "ProductName": "Laptop",
+    "Quantity": 2,
+    "UnitPrice": 45000
+  },
+  "customStatus": null,
+  "output": "Order completed successfully. Simulated payment successful for Laptop. Amount: INR 90000.00. Confirmation generated.",
+  "createdTime": "2026-12-27T15:43:00Z",
+  "lastUpdatedTime": "2026-12-27T15:43:01Z"
+}
