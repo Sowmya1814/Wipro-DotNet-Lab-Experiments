@@ -1,0 +1,7 @@
+REDIS CACHE PERFORMANCE COMPARISON
+----------------------------------
+Requests per test : 20
+Without Cache     : 20.75 ms
+With Redis Cache  : 10.07 ms
+Improvement       : 51.48 %
+----------------------------------

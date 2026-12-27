@@ -1,0 +1,14 @@
+**/bin/
+**/obj/
+**/.vs/
+**/.git/
+**/.vscode/
+**/.env
+**/.env.*
+**/secrets.json
+**/*.user
+**/*.pfx
+**/*.key
+**/*.pem
+Dockerfile
+.dockerignore

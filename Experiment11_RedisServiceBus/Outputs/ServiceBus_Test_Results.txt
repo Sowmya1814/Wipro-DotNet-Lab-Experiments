@@ -1,0 +1,29 @@
+================================
+SERVICE BUS QUEUE DEMONSTRATION
+================================
+
+[QUEUE PRODUCER]
+Message sent: {"OrderId":"8a24ac8e-eb29-490d-9636-fb4dbe4f96d9","Product":"Laptop","Quantity":2,"Amount":90000}
+
+[QUEUE CONSUMER]
+Message received: {"OrderId":"8a24ac8e-eb29-490d-9636-fb4dbe4f96d9","Product":"Laptop","Quantity":2,"Amount":90000}
+Message completed successfully.
+
+================================
+SERVICE BUS TOPIC DEMONSTRATION
+================================
+
+[TOPIC PUBLISHER]
+Event published: {"EventId":"30763992-79be-4736-8739-563760a969eb","EventType":"ProductUpdated","ProductId":101,"ProductName":"Laptop","Stock":25}
+
+[INVENTORY SUBSCRIBER]
+Event received: {"EventId":"30763992-79be-4736-8739-563760a969eb","EventType":"ProductUpdated","ProductId":101,"ProductName":"Laptop","Stock":25}
+Event completed successfully.
+
+[NOTIFICATION SUBSCRIBER]
+Event received: {"EventId":"30763992-79be-4736-8739-563760a969eb","EventType":"ProductUpdated","ProductId":101,"ProductName":"Laptop","Stock":25}
+Event completed successfully.
+
+================================
+ALL MESSAGING TESTS SUCCESSFUL
+================================
