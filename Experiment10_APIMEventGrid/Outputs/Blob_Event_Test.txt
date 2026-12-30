@@ -1,0 +1,13 @@
+BLOB UPLOAD SUCCESSFUL
+Container: uploads
+Blob Name: order-75036dbf06a34c22b2311f43ef988330.txt
+Blob URL: http://127.0.0.1:10000/devstoreaccount1/uploads/order-75036dbf06a34c22b2311f43ef988330.txt
+
+PUBLISHING BLOB CREATED EVENT
+Event ID: b2607d33-d5b6-41f2-876a-617ae5bb3d31
+Event Type: Microsoft.Storage.BlobCreated
+
+Function Response: HTTP 200
+{"eventId":"b2607d33-d5b6-41f2-876a-617ae5bb3d31","eventType":"Microsoft.Storage.BlobCreated","container":"uploads","blobName":"order-75036dbf06a34c22b2311f43ef988330.txt","sizeInBytes":71,"status":"Processed","processedAt":"2026-12-30T06:40:40.8033166Z"}
+
+EVENT PROCESSING SUCCESSFUL

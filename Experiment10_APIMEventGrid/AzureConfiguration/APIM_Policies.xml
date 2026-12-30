@@ -1,0 +1,20 @@
+<policies>
+    <inbound>
+        <base />
+        <rate-limit calls="5" renewal-period="30" />
+        <cache-lookup
+            vary-by-developer="true"
+            vary-by-developer-groups="false"
+            caching-type="internal" />
+    </inbound>
+    <backend>
+        <base />
+    </backend>
+    <outbound>
+        <cache-store duration="60" />
+        <base />
+    </outbound>
+    <on-error>
+        <base />
+    </on-error>
+</policies>

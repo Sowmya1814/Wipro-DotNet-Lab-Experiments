@@ -1,0 +1,3 @@
+JWT token received: True
+Gateway response: HTTP 200
+[{"id":1,"name":"Laptop","description":"Docker container test product","price":45000.00,"stock":10}]
