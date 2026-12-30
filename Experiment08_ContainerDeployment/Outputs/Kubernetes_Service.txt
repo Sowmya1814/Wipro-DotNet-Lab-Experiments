@@ -1,0 +1,2 @@
+NAME                 TYPE           CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE
+productapi-service   LoadBalancer   10.100.219.216   localhost     8081:32083/TCP   71s

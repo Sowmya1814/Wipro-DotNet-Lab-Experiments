@@ -1,0 +1,6 @@
+NAME                    READY   UP-TO-DATE   AVAILABLE   AGE
+productapi-deployment   3/3     3            3           3m33s
+NAME                                     READY   STATUS    RESTARTS   AGE     IP         NODE             NOMINATED NODE   READINESS GATES
+productapi-deployment-5c5d495ccd-dghkd   1/1     Running   0          34s     10.1.0.8   docker-desktop   <none>           <none>
+productapi-deployment-5c5d495ccd-lxfsk   1/1     Running   0          3m33s   10.1.0.6   docker-desktop   <none>           <none>
+productapi-deployment-5c5d495ccd-zgnts   1/1     Running   0          3m33s   10.1.0.7   docker-desktop   <none>           <none>

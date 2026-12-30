@@ -1,0 +1,2 @@
+NAME                    READY   UP-TO-DATE   AVAILABLE   AGE
+productapi-deployment   2/2     2            2           66s
